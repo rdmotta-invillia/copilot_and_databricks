@@ -45,17 +45,6 @@ databricks-treinner/
 
 --- 
 
-### 🧪 SQL Warehouse Serverless (Conta Free)
-> Execute um ETL completo usando apenas SQL Warehouse serverless 2X-Small.
-
-[![](https://img.shields.io/badge/Copiar%20Exercício-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=rdmotta-invillia&template_name=copilot_and_databricks&owner=%40me&name=skill-copilot-and-databricks&visibility=public)
-
-Se o repositório for criado com GitHub Actions habilitado, a trilha começa automaticamente sem etapa manual.
-
-<!-- TRAINING_ISSUE_LINK_START --> 
-<!-- TRAINING_ISSUE_LINK_END -->
----  
-
 O Codespace já vem pré-configurado com:
 - ☕ Java 11 + PySpark 3.5.1 + Delta Lake (via pip, sem download de binário)
 - 🐍 Python 3.12
@@ -77,6 +66,17 @@ Antes de abrir o Codespace, configure os secrets em:
 | `DATABRICKS_CLUSTER_ID` | ID do cluster criado no Databricks |
 
 ---
+
+### 🧪 SQL Warehouse Serverless (Conta Free)
+> Execute um ETL completo usando apenas SQL Warehouse serverless 2X-Small.
+
+[![](https://img.shields.io/badge/Copiar%20Exercício-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=rdmotta-invillia&template_name=copilot_and_databricks&owner=%40me&name=skill-copilot-and-databricks&visibility=public)
+
+Se o repositório for criado com GitHub Actions habilitado, a trilha começa automaticamente sem etapa manual.
+
+<!-- TRAINING_ISSUE_LINK_START --> 
+<!-- TRAINING_ISSUE_LINK_END -->
+---  
 
 ## Pré-requisitos (Instalação Local)
 

@@ -125,8 +125,9 @@ jobs:
             const stepConfig = STEP_FLOW[currentStep];
 
             // Criar comentário informando que está sendo avaliado
+            const awaitStepsContent = fs.readFileSync('.github/progress/await_steps.md', 'utf8');
             await createComment(issue.number, 
-              `${stepConfig.evaluatingMarker}\n🔍 **Avaliando ${stepConfig.stepName}**\n\nCommit: [\`${context.sha.substring(0, 7)}\`](${context.repo.owner}/${context.repo.repo}/commit/${context.sha})\nAutor: @${context.actor}\n\n⏳ Aguarde a validação...`
+              `${stepConfig.evaluatingMarker}\n${awaitStepsContent}`
             );
 
             const matchesCurrentStep = changed.some(f => f.includes(stepConfig.expectedFile));
@@ -138,12 +139,15 @@ jobs:
             console.log('✅ Validação passou! Desbloqueando: ' + stepConfig.nextStepFile + ' (next: ' + stepConfig.nextLabel + ')');
 
             const nextStepBody = fs.readFileSync(`.github/training/${stepConfig.nextStepFile}`, 'utf8')
+
+            const successStepContent = fs.readFileSync(`.github/progress/success_steps.md`, 'utf8')
+
               .replace(/\{\{COMMIT_SHA\}\}/g, context.sha.substring(0, 7))
               .replace(/\{\{COMMIT_URL\}\}/g,
                 `https://github.com/${context.repo.owner}/${context.repo.repo}/commit/${context.sha}`)
               .replace(/\{\{ACTOR\}\}/g, context.actor);
 
-            const nextStepComment = `${stepConfig.nextStepMarker}\n✅ **${stepConfig.stepName} Concluída!**\n\n---\n\n${nextStepBody}`;
+            const nextStepComment = `${stepConfig.nextStepMarker}\n${successStepContent}\n\n---\n\n${nextStepBody}`;
 
             // Criar comentário com o próximo step
             await createComment(issue.number, nextStepComment);

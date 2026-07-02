@@ -126,7 +126,7 @@ jobs:
 
             // Criar comentário informando que está sendo avaliado
             const awaitStepsContent = fs.readFileSync('.github/progress/await_steps.md', 'utf8');
-            await createComment(issue.number, 
+            const evaluatingCommentId = await createComment(issue.number,
               `${stepConfig.evaluatingMarker}\n${awaitStepsContent}`
             );
 
@@ -149,8 +149,8 @@ jobs:
 
             const nextStepComment = `${stepConfig.nextStepMarker}\n${successStepContent}\n\n---\n\n${nextStepBody}`;
 
-            // Criar comentário com o próximo step
-            await createComment(issue.number, nextStepComment);
+            // Atualizar o comentário de avaliação com sucesso + próximo step
+            await updateComment(issue.number, evaluatingCommentId, nextStepComment);
 
             // Remover label do step atual
             await github.rest.issues.removeLabel({
